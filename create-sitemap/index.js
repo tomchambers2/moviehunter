@@ -73,6 +73,7 @@ function generate() {
 
 			       	//a url for every cinema
 			       	for (var i = 0; i < cinemas.length; i++) {
+			       		if (!cinemas[i].title) continue;
 			       		var hyphenatedCinemaTitle = cinemas[i].title.replace(/\s+/g, '-').toLowerCase();
 				        el('url', function(el, at) {
 				            el('loc', 'http://moviehunter.co.uk/cinema/'+hyphenatedCinemaTitle);
@@ -92,13 +93,11 @@ function generate() {
 			       	};
 			    });
 			}, { addDeclaration: true });
-			console.log("Will resolve with data",xml.data);
 			resolve(xml.data);	
 		}
 
 		var cinemasComplete = false;
 		var cinemas = ref.child('cinemas').on('value', function(result) {
-			console.log("Retrieved cinemas");
 		 	cinemas = _.values(result.val());
 		 	if (moviesComplete) {
 		 		buildXML();
@@ -108,7 +107,6 @@ function generate() {
 		});
 		var moviesComplete = false;
 		var movies = ref.child('movies').on('value', function(result) {
-			console.log("Retrieved movies");
 		 	movies = _.values(result.val());
 		 	if (cinemasComplete) {
 		 		buildXML();
